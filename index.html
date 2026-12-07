@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIJOB - Emploi en Afrique</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #17233b;
+}
+header {
+  background: #102b50;
+  color: white;
+  padding: 22px 18px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 30px; }
+header span { color: #35c98a; }
+nav {
+  background: white;
+  padding: 15px;
+  text-align: center;
+}
+nav a {
+  color: #102b50;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+.hero {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+.hero h2 { font-size: 30px; }
+.hero p { line-height: 1.6; }
+.search {
+  display: flex;
+  max-width: 500px;
+  margin: 25px auto 0;
+  gap: 8px;
+}
+input {
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  width: 100%;
+  font-size: 15px;
+}
+button {
+  background: #24bd80;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 18px;
+  font-weight: bold;
+}
+section { padding: 30px 18px; }
+h2 { text-align: center; }
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 15px;
+  max-width: 950px;
+  margin: auto;
+}
+.job {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #00000010;
+}
+.job h3 { color: #102b50; }
+.job p { color: #586579; }
+.tag {
+  color: #16885b;
+  font-size: 13px;
+  font-weight: bold;
+}
+.action {
+  display: block;
+  text-align: center;
+  color: white;
+  background: #102b50;
+  padding: 13px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.info {
+  background: white;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 20px;
+}
+footer {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AFRI<span>JOB</span></h1>
+  <p>Les opportunités commencent ici.</p>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#emplois">Emplois</a>
+  <a href="#apropos">À propos</a>
+</nav>
+
+<div class="hero" id="accueil">
+  <h2>Trouve ton prochain emploi !</h2>
+  <p>AFRIJOB connecte les talents africains aux opportunités professionnelles.</p>
+  <div class="search">
+    <input id="recherche" placeholder="Rechercher un emploi...">
+    <button onclick="chercher()">Chercher</button>
+  </div>
+</div>
+
+<section id="emplois">
+  <h2>Opportunités d'emploi</h2>
+  <div class="jobs" id="liste">
+
+    <div class="job">
+      <span class="tag">KINSHASA</span>
+      <h3>Assistant administratif</h3>
+      <p>Entreprise : AFRIJOB</p>
+      <p>Type : Temps plein</p>
+      <a class="action" href="mailto:contact@afrijob.com?subject=Candidature%20Assistant">Postuler</a>
+    </div>
+
+    <div class="job">
+      <span class="tag">LUBUMBASHI</span>
+      <h3>Agent commercial</h3>
+      <p>Entreprise : AFRIJOB</p>
+      <p>Type : Temps plein</p>
+      <a class="action" href="mailto:contact@afrijob.com?subject=Candidature%20Commercial">Postuler</a>
+    </div>
+
+    <div class="job">
+      <span class="tag">GOMA</span>
+      <h3>Informaticien</h3>
+      <p>Entreprise : AFRIJOB</p>
+      <p>Type : Stage</p>
+      <a class="action" href="mailto:contact@afrijob.com?subject=Candidature%20Informatique">Postuler</a>
+    </div>
+
+  </div>
+  <p id="message" style="text-align:center"></p>
+</section>
+
+<section class="info" id="apropos">
+  <h2>À propos d'AFRIJOB</h2>
+  <p>Notre mission est de faciliter l'accès à l'emploi pour les jeunes en RDC et dans toute l'Afrique.</p>
+  <p>Un talent, une opportunité, un avenir.</p>
+</section>
+
+<footer>
+  <h3>AFRIJOB</h3>
+  <p>Ensemble pour l'emploi en Afrique.</p>
+  <p>© 2026 AFRIJOB</p>
+</footer>
+
+<script>
+function chercher() {
+  const terme = document.getElementById("recherche").value.toLowerCase();
+  const offres = document.querySelectorAll(".job");
+  let resultat = 0;
+
+  offres.forEach(offre => {
+    const visible = offre.innerText.toLowerCase().includes(terme);
+    offre.style.display = visible ? "block" : "none";
+    if (visible) resultat++;
+  });
+
+  document.getElementById("message").innerText =
+    resultat + " offre(s) trouvée(s).";
+}
+</script>
+
+</body>
+</html>
